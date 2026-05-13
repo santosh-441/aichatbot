@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: AI-ChatBot
+  datasource:
+    url: jdbc:postgresql://localhost:5432/chatbot
+    username: chatbot
+    password: chatbot
+  jpa:
+    hibernate:
+      ddl-auto: update           # auto-creates/updates tables; switch to 'validate' in prod
+    show-sql: true
+    properties:
+      hibernate:
+      format_sql: true
+      dialect: org.hibernate.dialect.PostgreSQLDialect
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 20MB
+      max-request-size: 20MB
+server:
+  port: 8080
+
+
+ollama:
+  base-url: http://localhost:11434
+  model: llama3.2
+  embedding-model: nomic-embed-text
+  embedding-dimensions: 768
+
+# JWT settings
+jwt:
+  secret: ${JWT_SECRET:change-me-in-prod-this-is-a-dev-secret-please-make-it-very-long-and-random-32+chars}
+  access-token-expiration-ms: 900000        # 15 minutes
+  refresh-token-expiration-ms: 604800000  # 7 days
+
+rag:
+  chunk-size: 800           # target characters per chunk
+  chunk-overlap: 100        # characters of overlap between consecutive chunks
+  max-chunks-per-document: 500   # safety cap
+  top-k: 5                    # ← NEW: retrieve top 5 chunks
+  max-distance: 1.2           # ← NEW: ignore chunks with cosine distance > 1.2
